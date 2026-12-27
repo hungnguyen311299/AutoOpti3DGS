@@ -21,11 +21,6 @@
     <img src='https://img.shields.io/badge/Project-Page-green?style=flat&logo=Google%20chrome&logoColor=green'></a>
 </p>
 
-This repo runs our method and two baselines, [3DGS](https://github.com/graphdeco-inria/gaussian-splatting) and
-[Opti3DGS](https://doi.org/10.1145/3756863.3769707), all with the sparse-view training of
-[DropGaussian](https://github.com/DCVL-3D/DropGaussian_release). The learnable wavelet transform is in
-[utils/wavelet.py](utils/wavelet.py).
-
 ## Environment
 
 ```sh
@@ -65,14 +60,23 @@ To run a single dataset, add `llff` or `mip360`, for example `bash run.sh ours l
 
 ## Results
 
-The table uses 3 input views on LLFF and 12 on Mip-NeRF 360, on one RTX 4090. Time is the training time per scene.
-Opti3DGS on LLFF is trained without DropGaussian's dropout.
+Training time is per scene, on one RTX 4090.
 
-| Method | LLFF PSNR / SSIM / LPIPS | Gaussians | Time (s) | Mip-NeRF 360 PSNR / SSIM / LPIPS | Gaussians | Time (s) |
-|---|---|---|---|---|---|---|
-| 3DGS | 20.32 / 0.706 / 0.196 | 271K | 57 | 19.22 / 0.564 / 0.348 | 685K | 98 |
-| Opti3DGS | 19.53 / 0.658 / 0.227 | 243K | 52 | 19.06 / 0.551 / 0.358 | 602K | 89 |
-| Ours | 20.28 / 0.685 / 0.224 | 217K | 66 | 19.28 / 0.550 / 0.377 | 529K | 100 |
+**LLFF (3 input views)**
+
+| Method | PSNR | SSIM | LPIPS | Gaussians | Time (s) |
+|---|---|---|---|---|---|
+| 3DGS | 20.32 | 0.706 | 0.196 | 271K | 57 |
+| Opti3DGS | 19.53 | 0.658 | 0.227 | 243K | 52 |
+| Ours | 20.28 | 0.685 | 0.224 | 217K | 66 |
+
+**Mip-NeRF 360 (12 input views)**
+
+| Method | PSNR | SSIM | LPIPS | Gaussians | Time (s) |
+|---|---|---|---|---|---|
+| 3DGS | 19.22 | 0.564 | 0.348 | 685K | 98 |
+| Opti3DGS | 19.06 | 0.551 | 0.358 | 602K | 89 |
+| Ours | 19.28 | 0.550 | 0.377 | 529K | 100 |
 
 ## Citation
 
@@ -93,6 +97,3 @@ Opti3DGS on LLFF is trained without DropGaussian's dropout.
   doi       = {10.1109/ICCVW69036.2025.00331}
 }
 ```
-
-Built on [DropGaussian](https://github.com/DCVL-3D/DropGaussian_release) and
-[3D Gaussian Splatting](https://github.com/graphdeco-inria/gaussian-splatting); their licenses apply to the corresponding code.
