@@ -1,0 +1,11 @@
+# datasets and results (anchored to the repo root)
+/data/
+/output/
+# python / tooling
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.vscode/
+.claude/
