@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Run one method on every benchmark scene and print the mean test metrics.
-#   bash run.sh <3dgs|opti3dgs|ours> [llff|mip360]      (default: both datasets)
+#   bash run.sh <3dgs|opti3dgs|autoopti3dgs|ours> [llff|mip360]      (default: both datasets)
 # LLFF uses 3 input views and Mip-NeRF 360 uses 12, both at 1/8 resolution. All methods are trained for 10K
 # iterations with DropGaussian's sparse-view settings.
 # Outputs go to output/<dataset>/<scene>/<method>/. Finished scenes are skipped, so the script can be re-run.
 set -euo pipefail
 cd "$(dirname "$0")"
-METHOD=${1:?usage: bash run.sh <3dgs|opti3dgs|ours> [llff|mip360]}
+METHOD=${1:?usage: bash run.sh <3dgs|opti3dgs|autoopti3dgs|ours> [llff|mip360]}
 DATASETS=${2:-llff mip360}
 LLFF=${LLFF:-fern flower fortress horns leaves orchids room trex}
 MIP360=${MIP360:-bicycle bonsai counter garden kitchen room stump}

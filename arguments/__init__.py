@@ -58,8 +58,9 @@ class ModelParams(ParamGroup):
 
 class OptimizationParams(ParamGroup):
     def __init__(self, parser):
-        self.method = "ours"  # 3dgs, opti3dgs or ours
-        self.wavelet_levels = 2
+        self.method = "ours"  # 3dgs, opti3dgs, autoopti3dgs or ours
+        self.filter_lr = 0.001  # autoopti3dgs
+        self.wavelet_levels = 2  # ours, also the next two
         self.wavelet_lr = 0.0001
         self.lambda_wavelet = 0.05
         self.drop_rate = 0.2  # DropGaussian: final dropout rate

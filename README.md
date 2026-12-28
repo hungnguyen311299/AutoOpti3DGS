@@ -21,6 +21,31 @@
     <img src='https://img.shields.io/badge/Project-Page-green?style=flat&logo=Google%20chrome&logoColor=green'></a>
 </p>
 
+<p align="center">
+<h1 align="center"><strong>From Coarse to Fine: Learnable Discrete Wavelet Transforms for Efficient 3D Gaussian Splatting</strong></h1>
+  <p align="center">
+    <a href='https://hungnguyen311299.github.io/' target='_blank'>Hung Nguyen</a>
+    ·
+    <a href='https://www.linkedin.com/in/le-dinh-an/' target='_blank'>An Le</a>
+    ·
+    <a href='https://blarklee.github.io/' target='_blank'>Runfa Li</a>
+    ·
+    <a href='https://jacobsschool.ucsd.edu/people/profile/truong-q-nguyen' target='_blank'>Truong Nguyen</a>
+    <br>
+    Video Processing Lab, University of California San Diego
+    <br>
+    ICCV Workshop 2025
+  </p>
+</p>
+<p align="center">
+  <a href='https://arxiv.org/abs/2506.23042'>
+    <img src='https://img.shields.io/badge/arXiv-2506.23042-A42C25?style=flat&logo=arXiv&logoColor=A42C25'></a>
+  <a href='https://arxiv.org/pdf/2506.23042'>
+    <img src='https://img.shields.io/badge/Paper-PDF-yellow?style=flat&logo=arXiv&logoColor=yellow'></a>
+  <a href='https://hungnguyen311299.github.io/projects/autoopti3dgs/'>
+    <img src='https://img.shields.io/badge/Project-Page-green?style=flat&logo=Google%20chrome&logoColor=green'></a>
+</p>
+
 ## Environment
 
 ```sh
@@ -49,9 +74,10 @@ unzip data/nerf_llff_data.zip -d data/llff && unzip data/mipnerf360.zip -d data/
 ## Run
 
 ```sh
-bash run.sh 3dgs       # 3DGS
-bash run.sh opti3dgs   # Opti3DGS
-bash run.sh ours       # our method
+bash run.sh 3dgs           # 3DGS
+bash run.sh opti3dgs       # Opti3DGS
+bash run.sh autoopti3dgs   # AutoOpti3DGS, our ICCV Workshop 2025 method
+bash run.sh ours           # our EUSIPCO 2026 method
 ```
 
 Each command trains every scene (8 from LLFF, 7 from Mip-NeRF 360) and prints the mean test metrics for each dataset.

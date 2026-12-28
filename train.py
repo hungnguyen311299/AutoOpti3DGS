@@ -24,6 +24,7 @@ from scene import GaussianModel, Scene
 from utils.general_utils import seed_everything
 from utils.image_utils import mean_blur
 from utils.loss_utils import l1_loss, ssim
+from utils.matrix_wavelet import MatrixWavelet
 from utils.wavelet import LearnableWavelet
 
 
@@ -31,7 +32,11 @@ def training(dataset, opt):
     gaussians = GaussianModel(dataset.sh_degree)
     scene = Scene(dataset, gaussians)
     gaussians.training_setup(opt)
-    if opt.method == "ours":
+    learn_wavelet = opt.method in ("autoopti3dgs", "ours")
+    if opt.method == "autoopti3dgs":
+        wavelet = MatrixWavelet(*scene.train_cameras[0].original_image.shape[1:]).cuda()
+        wavelet_optimizer = torch.optim.Adam(wavelet.parameters(), lr=opt.filter_lr, eps=1e-15)
+    elif opt.method == "ours":
         wavelet = LearnableWavelet(opt.wavelet_levels).cuda()
         wavelet_optimizer = torch.optim.Adam(wavelet.parameters(), lr=opt.wavelet_lr, eps=1e-15)
 
@@ -51,13 +56,15 @@ def training(dataset, opt):
         gt_image = camera.original_image
         if opt.method == "opti3dgs":
             gt_image = mean_blur(gt_image, iteration)
-        elif opt.method == "ours":
+        elif learn_wavelet:
             gt_image = wavelet(gt_image)
 
         render_pkg = render(camera, gaussians, drop_rate=opt.drop_rate * iteration / opt.iterations)
         image = render_pkg["render"]
         loss = l1_loss(image, gt_image) + opt.lambda_dssim * (1.0 - ssim(image, gt_image))
-        if opt.method == "ours":
+        if opt.method == "autoopti3dgs":
+            loss = loss + wavelet.loss(image, camera.original_image)
+        elif opt.method == "ours":
             loss = loss + opt.lambda_wavelet * wavelet.loss()
         loss.backward()
 
@@ -71,7 +78,7 @@ def training(dataset, opt):
 
             gaussians.optimizer.step()
             gaussians.optimizer.zero_grad(set_to_none=True)
-            if opt.method == "ours":
+            if learn_wavelet:
                 wavelet_optimizer.step()
                 wavelet_optimizer.zero_grad(set_to_none=True)
 
@@ -95,8 +102,8 @@ if __name__ == "__main__":
     lp = ModelParams(parser)
     op = OptimizationParams(parser)
     args = parser.parse_args()
-    if args.method not in ("3dgs", "opti3dgs", "ours"):
-        parser.error("--method must be 3dgs, opti3dgs or ours")
+    if args.method not in ("3dgs", "opti3dgs", "autoopti3dgs", "ours"):
+        parser.error("--method must be 3dgs, opti3dgs, autoopti3dgs or ours")
 
     os.makedirs(args.model_path, exist_ok=True)
     with open(os.path.join(args.model_path, "cfg_args"), "w") as f:
