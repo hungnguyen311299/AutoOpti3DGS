@@ -94,6 +94,7 @@ Training time is per scene, on one RTX 4090.
 |---|---|---|---|---|---|
 | 3DGS | 20.32 | 0.706 | 0.196 | 271K | 57 |
 | Opti3DGS | 19.53 | 0.658 | 0.227 | 243K | 52 |
+| AutoOpti3DGS | 20.34 | 0.699 | 0.214 | 223K | 60 |
 | Ours | 20.28 | 0.685 | 0.224 | 217K | 66 |
 
 **Mip-NeRF 360 (12 input views)**
@@ -102,6 +103,7 @@ Training time is per scene, on one RTX 4090.
 |---|---|---|---|---|---|
 | 3DGS | 19.22 | 0.564 | 0.348 | 685K | 98 |
 | Opti3DGS | 19.06 | 0.551 | 0.358 | 602K | 89 |
+| AutoOpti3DGS | 19.32 | 0.554 | 0.374 | 583K | 94 |
 | Ours | 19.28 | 0.550 | 0.377 | 529K | 100 |
 
 ## Citation
