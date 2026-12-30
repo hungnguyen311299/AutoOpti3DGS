@@ -93,7 +93,8 @@ Training time is per scene, on one RTX 4090.
 | Method | PSNR | SSIM | LPIPS | Gaussians | Time (s) |
 |---|---|---|---|---|---|
 | 3DGS | 20.32 | 0.706 | 0.196 | 271K | 57 |
-| Opti3DGS | 19.53 | 0.658 | 0.227 | 243K | 52 |
+| Opti3DGS (with dropout) | 20.22 | 0.692 | 0.204 | 260K | 55 |
+| Opti3DGS (without dropout) | 19.53 | 0.658 | 0.227 | 243K | 52 |
 | AutoOpti3DGS | 20.34 | 0.699 | 0.214 | 223K | 60 |
 | Ours | 20.28 | 0.685 | 0.224 | 217K | 66 |
 
