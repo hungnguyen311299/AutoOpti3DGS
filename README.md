@@ -75,7 +75,7 @@ unzip data/nerf_llff_data.zip -d data/llff && unzip data/mipnerf360.zip -d data/
 
 ```sh
 bash run.sh 3dgs           # 3DGS
-bash run.sh opti3dgs       # Opti3DGS
+bash run.sh opti3dgs       # Opti3DGS (opti3dgs_no_dropout: without dropout)
 bash run.sh autoopti3dgs   # AutoOpti3DGS, our ICCV Workshop 2025 method
 bash run.sh ours           # our EUSIPCO 2026 method
 ```

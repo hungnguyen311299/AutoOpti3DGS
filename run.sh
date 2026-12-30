@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Run one method on every benchmark scene and print the mean test metrics.
-#   bash run.sh <3dgs|opti3dgs|autoopti3dgs|ours> [llff|mip360]      (default: both datasets)
+#   bash run.sh <3dgs|opti3dgs|opti3dgs_no_dropout|autoopti3dgs|ours> [llff|mip360]      (default: both datasets)
 # LLFF uses 3 input views and Mip-NeRF 360 uses 12, both at 1/8 resolution. All methods are trained for 10K
 # iterations with DropGaussian's sparse-view settings.
 # Outputs go to output/<dataset>/<scene>/<method>/. Finished scenes are skipped, so the script can be re-run.
 set -euo pipefail
 cd "$(dirname "$0")"
-METHOD=${1:?usage: bash run.sh <3dgs|opti3dgs|autoopti3dgs|ours> [llff|mip360]}
+METHOD=${1:?usage: bash run.sh <3dgs|opti3dgs|opti3dgs_no_dropout|autoopti3dgs|ours> [llff|mip360]}
 DATASETS=${2:-llff mip360}
 LLFF=${LLFF:-fern flower fortress horns leaves orchids room trex}
 MIP360=${MIP360:-bicycle bonsai counter garden kitchen room stump}
@@ -18,10 +18,9 @@ run_scene() {  # run_scene <dataset> <scene>
         llff)   ARGS="--n_views 3 --densify_grad_threshold 0.0001 --densification_interval 500" ;;
         mip360) ARGS="--n_views 12 --densify_grad_threshold 0.0002 --densification_interval 200" ;;
     esac
-    # the paper's Opti3DGS results on LLFF are without DropGaussian's dropout
-    if [[ $METHOD == opti3dgs && $1 == llff ]]; then ARGS+=" --drop_rate 0"; fi
+    if [[ $METHOD == *_no_dropout ]]; then ARGS+=" --drop_rate 0"; fi  # without DropGaussian's dropout
 
-    [[ -f $M/stats.json ]]   || run python train.py -s data/$1/$2 -m $M --method $METHOD $ARGS
+    [[ -f $M/stats.json ]]   || run python train.py -s data/$1/$2 -m $M --method ${METHOD%_no_dropout} $ARGS
     [[ -f $M/results.json ]] || run python render.py -m $M
 }
 
